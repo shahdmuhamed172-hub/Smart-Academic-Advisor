@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/smart-academic-advisor#"
+     xml:base="http://www.semanticweb.org/smart-academic-advisor"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/smart-academic-advisor">
+        <rdfs:label>Smart Academic Advisor</rdfs:label>
+        <rdfs:comment>An OWL ontology that infers student eligibility for courses from completed prerequisites.</rdfs:comment>
+    </owl:Ontology>
+
+    <!-- Classes -->
+    <owl:Class rdf:about="#Person"/>
+    <owl:Class rdf:about="#Student">
+        <rdfs:subClassOf rdf:resource="#Person"/>
+    </owl:Class>
+    <owl:Class rdf:about="#Course"/>
+    <owl:Class rdf:about="#ProgrammingCourse">
+        <rdfs:subClassOf rdf:resource="#Course"/>
+    </owl:Class>
+    <owl:Class rdf:about="#AI_Course">
+        <rdfs:subClassOf rdf:resource="#Course"/>
+    </owl:Class>
+    <owl:Class rdf:about="#QualifiedForProgrammingII">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="#Student"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="#hasCompletedCourse"/>
+                        <owl:hasValue rdf:resource="#ProgrammingI"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>Students who completed Programming I are inferred to be eligible for Programming II.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:about="#QualifiedForAI">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="#Student"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="#hasCompletedCourse"/>
+                        <owl:hasValue rdf:resource="#ProgrammingII"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>Students who completed Programming II are inferred to be eligible for the AI course.</rdfs:comment>
+    </owl:Class>
+
+    <!-- Object properties -->
+    <owl:ObjectProperty rdf:about="#hasCompletedCourse">
+        <rdfs:domain rdf:resource="#Student"/>
+        <rdfs:range rdf:resource="#Course"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="#hasPrerequisite">
+        <rdfs:domain rdf:resource="#Course"/>
+        <rdfs:range rdf:resource="#Course"/>
+    </owl:ObjectProperty>
+
+    <!-- Course individuals -->
+    <owl:NamedIndividual rdf:about="#ProgrammingI">
+        <rdf:type rdf:resource="#ProgrammingCourse"/>
+        <rdfs:label>Programming I</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#ProgrammingII">
+        <rdf:type rdf:resource="#ProgrammingCourse"/>
+        <rdfs:label>Programming II</rdfs:label>
+        <hasPrerequisite rdf:resource="#ProgrammingI"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#ArtificialIntelligence">
+        <rdf:type rdf:resource="#AI_Course"/>
+        <rdfs:label>Artificial Intelligence</rdfs:label>
+        <hasPrerequisite rdf:resource="#ProgrammingII"/>
+    </owl:NamedIndividual>
+
+    <!-- Student individuals: eligibility classes are NOT asserted directly -->
+    <owl:NamedIndividual rdf:about="#Ahmed">
+        <rdf:type rdf:resource="#Student"/>
+        <rdfs:label>Ahmed</rdfs:label>
+        <hasCompletedCourse rdf:resource="#ProgrammingI"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#Sara">
+        <rdf:type rdf:resource="#Student"/>
+        <rdfs:label>Sara</rdfs:label>
+        <hasCompletedCourse rdf:resource="#ProgrammingI"/>
+        <hasCompletedCourse rdf:resource="#ProgrammingII"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#Omar">
+        <rdf:type rdf:resource="#Student"/>
+        <rdfs:label>Omar</rdfs:label>
+    </owl:NamedIndividual>
+</rdf:RDF>
